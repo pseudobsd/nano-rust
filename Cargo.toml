@@ -1,0 +1,51 @@
+[package]
+name = "nano-rust"
+version = "0.2.7"
+edition = "2024"
+license = "MIT"
+keywords = ["text", "editor", "terminal", "syntax"]
+categories = ["text-editors"]
+description = "Terminal text editor, fast, easy-to-use, modern features. Tested with macOS, Linux, BSD."
+readme = true
+repository = "https://github.com/pseudobsd/nano-rust.git"
+
+[[bin]]
+name = "nano-rust"
+path = "src/main.rs"
+
+[dependencies]
+crossterm = "0.29.0"
+ropey = "1.6.1"
+regex = "1.13.2"
+
+# PS5 only: psshd's runtime (the std glue and the emulated-PTY shim crossterm's
+# tty calls land on), from the `psshd` submodule. Gated, so a host build does
+# not compile it or need the PS5 SDK; cargo still reads its manifest, so run
+# tools/lane-setup.sh first for any build. src/main.rs names it (`use psshd as
+# _`) so it is linked. psshd/tools/package-kit/README.md.
+[target.'cfg(target_vendor = "sie")'.dependencies]
+psshd = { path = "psshd" }
+
+# target_vendor "sie" is the PS5 target; stable rustc's check-cfg does not list it.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_vendor, values("sie"))'] }
+
+# Seeded from psshd's own [profile.release] (a dependency's profile does not
+# apply to the crate that depends on it). panic = "abort" matches the PS5
+# target spec.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[package.metadata.deb]
+maintainer = "Matt Bognar <mattbognar@gmail.com>"
+copyright = "2024, Matthew Bognar"
+license-file = ["LICENSE", "4"]
+depends = "$auto"
+extended-description = """
+Terminal text editor - fast, easy-to-use, modern features.
+"""
+section = "text editor"
+priority = "optional"

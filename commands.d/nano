@@ -1,0 +1,7 @@
+command=nano
+implementation=nano-rust
+version=0.2.7
+upstream=https://github.com/mabognar/xnano
+license=MIT
+coverage=not measured
+gaps=not measured

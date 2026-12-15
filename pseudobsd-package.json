@@ -1,0 +1,9 @@
+{
+  "name": "nano-rust",
+  "version": "0.2.7",
+  "comment": "Terminal text editor (nano-rust, an xnano fork)",
+  "desc": "nano-rust is a trimmed fork of xnano, a fast terminal text editor written in Rust, for PseudoBSD and FreeBSD. The binary is named nano-rust; the nano command is an alias installed by the package.",
+  "maintainer": "maintainers@pseudobsd.invalid",
+  "www": "https://github.com/pseudobsd/nano-rust.git",
+  "licenses": ["MIT"]
+}
